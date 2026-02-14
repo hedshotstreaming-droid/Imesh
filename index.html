@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bashee Valentine</title>
+  <style>
+    :root{
+      --bg1:#fff1f6;
+      --bg2:#ffe4ec;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --accent:#ff4d7d;
+      --accent2:#ff86a8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    header{
+      padding:28px 18px 10px;
+      text-align:center;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(26px, 4vw, 44px);
+      letter-spacing:0.3px;
+    }
+    .sub{
+      margin-top:10px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity:0.85;
+    }
+
+    .wrap{
+      max-width:900px;
+      margin:0 auto;
+      padding:18px;
+      display:grid;
+      gap:18px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid #ffffff;
+      backdrop-filter: blur(8px);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:18px;
+    }
+    @media (max-width: 760px){
+      .row{grid-template-columns:1fr}
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      color:white;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:12px;
+      padding:12px 14px;
+      font-weight:700;
+      background:var(--accent);
+      color:white;
+      width:100%;
+      transition: transform .08s ease, filter .15s ease;
+    }
+    .btn:hover{filter:brightness(1.05)}
+    .btn:active{transform:scale(0.98)}
+    .btn.secondary{
+      background:#ffffff;
+      color:var(--accent);
+      border:2px solid #ffd1de;
+    }
+
+    .tasks{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+    .task{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      padding:12px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid #ffe0ea;
+    }
+    .task input{transform: translateY(3px) scale(1.15)}
+    .task small{display:block; opacity:0.75; margin-top:2px}
+    .progress{
+      margin-top:12px;
+      background:#ffe3ec;
+      border-radius:999px;
+      overflow:hidden;
+      height:12px;
+      border:1px solid #ffd1de;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .3s ease;
+    }
+
+    .letter{
+      line-height:1.55;
+      font-size:16px;
+      white-space:pre-wrap;
+    }
+    .hidden{display:none}
+
+    /* floating hearts */
+    .heart{
+      position:fixed;
+      bottom:-30px;
+      font-size:18px;
+      animation: floatUp linear forwards;
+      pointer-events:none;
+      opacity:0.9;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12));
+    }
+    @keyframes floatUp{
+      from{transform:translateY(0) translateX(0) scale(1); opacity:0.9}
+      to{transform:translateY(-110vh) translateX(var(--drift)) scale(1.25); opacity:0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">💌 Valentine Mode</div>
+    <h1>Hey Love 💖</h1>
+    <div class="sub">
+      From <b>Bashee</b> — <span style="color:#ff2f6b;font-weight:700;">I love you Nupe</span>, and I made this just for you.
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card row">
+      <div>
+        <h2 style="margin:0 0 8px;">Your Cute Mission List ✨</h2>
+        <div style="opacity:.85;">Complete these little tasks and unlock the surprise letter at the end.</div>
+
+        <div class="tasks" id="tasks">
+          <label class="task">
+            <input type="checkbox" class="cb"/>
+            <div>
+              <b>Smile right now</b>
+              <small>(Yes, I know you did 😌)</small>
+            </div>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" class="cb"/>
+            <div>
+              <b>Send me a “Hi Bashee ❤️” text</b>
+              <small>(Just one message… and I’ll melt)</small>
+            </div>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" class="cb"/>
+            <div>
+              <b>Pick our next date idea</b>
+              <small>(Coffee / movie / walk / anything you want)</small>
+            </div>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" class="cb"/>
+            <div>
+              <b>Tell me one thing you love about us</b>
+              <small>(A memory, a habit, a moment — anything)</small>
+            </div>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" class="cb"/>
+            <div>
+              <b>Take a selfie and Send it to me</b>
+              <small>(Optional… but I’ll be so happy)</small>
+            </div>
+          </label>
+        </div>
+
+        <div class="progress" aria-label="progress">
+          <div class="bar" id="bar"></div>
+        </div>
+        <div id="status" style="margin-top:10px;font-weight:700;"></div>
+      </div>
+
+      <div>
+        <h2 style="margin:0 0 8px;">Quick Buttons 🌸</h2>
+        <p style="margin:0 0 12px;opacity:.85;">Press these for extra cute vibes.</p>
+        <button class="btn" id="heartsBtn">Make Hearts Float 💗</button>
+        <div style="height:10px"></div>
+        <button class="btn secondary" id="unlockBtn" disabled>Unlock Letter 🔒</button>
+        <div style="height:12px"></div>
+        <div class="card" style="margin:0;padding:14px;border-radius:14px;background:#fff;">
+          <b>Hint:</b> Finish the tasks to unlock the letter.
+          <div style="opacity:.8;margin-top:6px;">Progress saves while this page is open.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="letterCard">
+      <h2 style="margin:0 0 10px;">A Letter From Bashee 💌</h2>
+      <div class="letter" id="letterText"></div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" id="moreHearts">More Hearts 💞</button>
+        <button class="btn secondary" id="reset">Reset Tasks ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cbs = Array.from(document.querySelectorAll(".cb"));
+    const bar = document.getElementById("bar");
+    const status = document.getElementById("status");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const letterCard = document.getElementById("letterCard");
+    const letterText = document.getElementById("letterText");
+
+    const LETTER = `Hi baby,
+happy Valentine’s Day 💗
+I wish I could say this in person or write it in a letter, but distance isn’t on our side right now 😪 I need you to know that you’re the best thing that’s 
+ever happened to me. I’m so incredibly lucky to have you. You’re the most beautiful girl in my eyes🥹💗. I don’t always say it out loud, but I truly 
+appreciate every little thing you do. It’s almost been a year since I last saw you, and even so, I can honestly say my life has only gotten better since I met 
+you and I know it will keep getting better as we move forward together. I’m sorry for my tantrums at times. I know I’m not perfect, but I promise I’m trying 
+to be better. Just know that I love you more than anything 💗💗
+Bashee 💗`;
+
+    function updateUI(){
+      const done = cbs.filter(cb => cb.checked).length;
+      const total = cbs.length;
+      const percent = Math.round((done/total)*100);
+
+      bar.style.width = percent + "%";
+      status.textContent = `Progress: ${done}/${total} (${percent}%)`;
+
+      const unlocked = (done === total);
+      unlockBtn.disabled = !unlocked;
+
+      if(unlocked){
+        unlockBtn.textContent = "Unlock Letter 🔓";
+        status.textContent = `All done! Now open your letter 💌`;
+      } else {
+        unlockBtn.textContent = "Unlock Letter 🔒";
+      }
+    }
+
+    function spawnHeartBurst(count=16){
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = Math.random() < 0.2 ? "💘" : (Math.random() < 0.5 ? "💗" : "💖");
+        const left = Math.random() * 100;
+        const duration = 3 + Math.random() * 3.5;
+        const drift = (Math.random() * 160 - 80).toFixed(0) + "px";
+        h.style.left = left + "vw";
+        h.style.animationDuration = duration + "s";
+        h.style.setProperty("--drift", drift);
+        h.style.fontSize = (16 + Math.random()*18).toFixed(0) + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), (duration*1000) + 200);
+      }
+    }
+
+    // events
+    cbs.forEach(cb => cb.addEventListener("change", () => {
+      updateUI();
+    }));
+
+    document.getElementById("heartsBtn").addEventListener("click", () => spawnHeartBurst(22));
+
+    unlockBtn.addEventListener("click", () => {
+      // only works when enabled
+      letterCard.classList.remove("hidden");
+      letterText.textContent = LETTER;
+      spawnHeartBurst(28);
+      letterCard.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    document.getElementById("moreHearts").addEventListener("click", () => spawnHeartBurst(30));
+
+    document.getElementById("reset").addEventListener("click", () => {
+      cbs.forEach(cb => cb.checked = false);
+      letterCard.classList.add("hidden");
+      updateUI();
+    });
+
+    // init
+    updateUI();
+    // little welcome hearts
+    setTimeout(() => spawnHeartBurst(10), 600);
+  </script>
+</body>
+</html>
